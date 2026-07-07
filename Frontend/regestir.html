@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>DalaInvest Kids - Тіркелу</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>DalaInvest Kids-ке қош келдің! 🚀</h1>
+        <input type="text" id="username" placeholder="Есіміңді жаз...">
+        <input type="password" id="password" placeholder="Пароль ойлап тап...">
+        <button onclick="registerUser()">Тіркелу</button>
+    </div>
+
+    <script>
+        const API_URL = "https://dalainvest-kids.onrender.com"; // Сенің сілтемең
+
+        async function registerUser() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            const response = await fetch(`${API_URL}/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            const result = await response.json();
+            alert(result.message); // Серверден жауап келеді
+        }
+    </script>
+</body>
+</html>
