@@ -3,7 +3,7 @@ const { Pool } = require('pg');
 require('dotenv').config();
 
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL, // .env файлынан аламыз
+  connectionString: process.env.DATABASE_URL,
 });
 
 module.exports = {
